@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>BtoB UX全書</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('btob-ux-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+  :root{
+    --bg:#F1F4F2; --surface:#FFFFFF; --surface-2:#E6EBE7;
+    --ink:#16202B; --ink-soft:#4E5A61; --ink-faint:#7C8B86;
+    --line:#D3DAD5; --accent:#B8791E; --accent-ink:#6B4712;
+    --accent-soft:rgba(184,121,30,0.12); --code-bg:#E9EDE9; --shadow:rgba(22,32,43,0.10);
+    --font-display:"Hiragino Mincho ProN","YuMincho","Yu Mincho","Noto Serif JP",serif;
+    --font-body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+    --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#11161A; --surface:#171E22; --surface-2:#1E262B;
+      --ink:#E7ECE8; --ink-soft:#A9B4AE; --ink-faint:#7C8983;
+      --line:#2B353A; --accent:#E0A94B; --accent-ink:#F2C982;
+      --accent-soft:rgba(224,169,75,0.14); --code-bg:#1C2529; --shadow:rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#11161A; --surface:#171E22; --surface-2:#1E262B;
+    --ink:#E7ECE8; --ink-soft:#A9B4AE; --ink-faint:#7C8983;
+    --line:#2B353A; --accent:#E0A94B; --accent-ink:#F2C982;
+    --accent-soft:rgba(224,169,75,0.14); --code-bg:#1C2529; --shadow:rgba(0,0,0,0.4);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.9; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; text-wrap:balance; color:var(--ink); }
+  a{ color:var(--accent-ink); }
+  strong{ color:var(--ink); }
+  code{ font-family:var(--font-mono); background:var(--code-bg); border:1px solid var(--line); border-radius:4px; padding:.08em .38em; font-size:.86em; color:var(--ink-soft); }
+
+  .hubbar{ position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line); padding:.85rem 1.6rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .hubbar .brand{ font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em; color:var(--ink-soft); text-decoration:none; }
+  .theme-toggle{ font-family:var(--font-mono); font-size:.72rem; background:var(--surface-2); border:1px solid var(--line); color:var(--ink-soft); border-radius:999px; padding:.4rem .8rem; cursor:pointer; white-space:nowrap; }
+  .theme-toggle:hover{ border-color:var(--accent); color:var(--accent-ink); }
+
+  main{ padding:4.4rem 1.6rem 7rem; max-width:52rem; margin:0 auto; }
+
+  .hero{ max-width:42rem; margin:0 auto 4.5rem; }
+  .hero .eyebrow{ font-family:var(--font-mono); font-size:.75rem; letter-spacing:.12em; color:var(--accent); display:block; margin-bottom:.9rem; }
+  .hero h1{ font-size:2.5rem; line-height:1.35; margin:0 0 1.1rem; }
+  .hero p.lead{ color:var(--ink-soft); font-size:1.02rem; line-height:1.95; max-width:38rem; }
+  #net{ display:block; width:100%; height:150px; margin:1.8rem 0 2rem; }
+  .hero-note{ display:flex; gap:.8rem; align-items:flex-start; background:var(--surface); border:1px dashed var(--line); border-radius:8px; padding:.9rem 1.05rem; margin-top:1.6rem; }
+  .hero-note .icon{ font-family:var(--font-mono); font-size:.75rem; color:var(--ink-faint); flex:none; padding-top:.15rem;}
+  .hero-note p{ margin:0; font-size:.84rem; color:var(--ink-soft); line-height:1.8; }
+
+  .section-label{ max-width:42rem; margin:0 auto 1.6rem; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em; color:var(--accent); display:block; }
+
+  .directory{ display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin:0 auto 5rem; max-width:52rem; }
+  .dcard{ display:block; text-decoration:none; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.3rem 1.4rem; transition:border-color .15s ease, transform .15s ease; }
+  .dcard:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .dcard .dn{ font-family:var(--font-mono); font-size:.75rem; color:var(--accent); display:block; margin-bottom:.5rem; }
+  .dcard h3{ font-size:1.05rem; margin:0 0 .5rem; color:var(--ink); }
+  .dcard p{ margin:0; font-size:.83rem; color:var(--ink-soft); line-height:1.75; }
+
+  .summary{ max-width:42rem; margin:0 auto; padding-top:3.2rem; border-top:1px solid var(--line); }
+  .summary h2{ font-size:1.6rem; margin:0 0 .3rem; }
+  .summary > p{ color:var(--ink-soft); }
+
+  .flow{ margin:1.5rem 0 1.8rem; }
+  .flow-step{ position:relative; }
+  .flow-link{ display:flex; gap:1rem; text-decoration:none; padding-bottom:1.3rem; position:relative; }
+  .flow-step:last-child .flow-link{ padding-bottom:0; }
+  .flow-step:not(:last-child) .flow-link::before{ content:""; position:absolute; left:1.02rem; top:2.3rem; bottom:0; width:1px; background:var(--line); }
+  .flow-badge{ flex:none; width:2.05rem; height:2.05rem; border-radius:50%; background:var(--surface); border:1px solid var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.68rem; }
+  .flow-content h4{ margin:.1rem 0 .3rem; font-size:.95rem; font-family:var(--font-body); font-weight:600; color:var(--accent-ink); }
+  .flow-content p{ margin:0; font-size:.85rem; color:var(--ink-soft); }
+
+  .summary-close{ font-size:1rem; line-height:2.05; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1.6rem 1.8rem; margin-top:1.6rem; }
+  .summary-close strong{ color:var(--accent-ink); }
+
+  footer.site{ max-width:42rem; margin:5rem auto 0; padding-top:2rem; border-top:1px solid var(--line); font-size:.8rem; color:var(--ink-faint); }
+
+  @media (max-width:720px){
+    .directory{ grid-template-columns:1fr; }
+    .hero h1{ font-size:1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hubbar">
+  <span class="brand">BtoB UX全書 / 目次</span>
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="表示テーマを切り替え"></button>
+</header>
+<main>
+  <div class="hero">
+    <span class="eyebrow">FIELD REFERENCE — 全11章</span>
+    <h1>BtoB UX全書</h1>
+    <p class="lead">BtoBコーポレートサイトのUXデザインを、購買構造の理解からGA4での計測設計まで、11の章に体系化した実務リファレンス。バイイングセンター、非線形なジャーニー、複数の意思決定関与者——BtoC UXとは異なる前提の上に、情報設計・コンテンツ・コンバージョン・信頼構築・計測の各判断がどうつながるかを整理した。各章は独立したページに分かれている。</p>
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="hero-note">
+      <span class="icon">NOTE</span>
+      <p>より広いテーマ体系には「7. ビジュアルデザイン・ブランディング」「10. 採用との統合」「13. 運用・組織」も存在するが、本書では未収録。番号の欠番(7・10・13)はそのまま残してある。</p>
+    </div>
+  </div>
+
+  <span class="section-label">CHAPTERS</span>
+  <div class="directory">
+    <a class="dcard" href="ch1.html">
+      <span class="dn">01</span><h3>BtoB UXの基礎</h3>
+      <p>BtoCとの購買構造の違い、DMU、非線形ジャーニー、KPI設計</p>
+    </a>
+    <a class="dcard" href="ch2.html">
+      <span class="dn">02</span><h3>リサーチ・ユーザー理解</h3>
+      <p>ペルソナ設計、JTBD、ジャーニーマップ、定性・定量調査</p>
+    </a>
+    <a class="dcard" href="ch3.html">
+      <span class="dn">03</span><h3>情報設計(IA)・サイト構造</h3>
+      <p>ナビゲーション設計、メガメニュー、事例ページ、カードソーティング</p>
+    </a>
+    <a class="dcard" href="ch4.html">
+      <span class="dn">04</span><h3>コンテンツ戦略・ライティング</h3>
+      <p>バリュープロポジション、ゲーティング戦略、FAQとファネル、料金開示</p>
+    </a>
+    <a class="dcard" href="ch5.html">
+      <span class="dn">05</span><h3>コンバージョン設計</h3>
+      <p>CTA設計、フォーム/EFO、リードスコアリング、ABテスト</p>
+    </a>
+    <a class="dcard" href="ch6.html">
+      <span class="dn">06</span><h3>信頼構築・エビデンス設計</h3>
+      <p>導入企業ロゴ、第三者評価、セキュリティ訴求、会社概要の役割</p>
+    </a>
+    <a class="dcard" href="ch8.html">
+      <span class="dn">08</span><h3>ナビゲーション・ユーザビリティ</h3>
+      <p>検索機能、多言語対応、レスポンシブ設計、アクセシビリティ</p>
+    </a>
+    <a class="dcard" href="ch9.html">
+      <span class="dn">09</span><h3>パフォーマンス・技術UX</h3>
+      <p>Core Web Vitals、CMSと運用UX、SEOとUXの両立</p>
+    </a>
+    <a class="dcard" href="ch11.html">
+      <span class="dn">11</span><h3>業界別・特殊パターン</h3>
+      <p>SaaS/IT、製造業、商社・コンサルティングの構造的特性</p>
+    </a>
+    <a class="dcard" href="ch12.html">
+      <span class="dn">12</span><h3>心理学・行動経済学の応用</h3>
+      <p>社会的証明、権威性、損失回避、アンカリング効果</p>
+    </a>
+    <a class="dcard" href="ch14.html" style="grid-column:1 / -1;">
+      <span class="dn">14</span><h3>ツール・手法</h3>
+      <p>デザインツール、ユーザビリティテスト、GA4によるBtoB分析手法</p>
+    </a>
+  </div>
+
+  <section class="summary">
+    <h2>まとめ:各テーマの相互関係</h2>
+    <p>これら11テーマは独立しているのではなく、以下のような因果関係でつながっている。</p>
+
+    <div class="flow">
+      <div class="flow-step"><a class="flow-link" href="ch1.html"><div class="flow-badge">01</div><div class="flow-content"><h4>BtoB基礎理解</h4><p>DMUと非線形ジャーニーの理解が前提となり</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch2.html"><div class="flow-badge">02</div><div class="flow-content"><h4>リサーチ</h4><p>実際のペルソナ・ジャーニーを解像度高く把握し</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch3.html"><div class="flow-badge">03</div><div class="flow-content"><h4>情報設計</h4><p>複数ペルソナ・複数軸に対応するIAを構築し</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch4.html"><div class="flow-badge">04</div><div class="flow-content"><h4>コンテンツ戦略</h4><p>ファネル段階別のコンテンツを配置し</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch6.html"><div class="flow-badge">06</div><div class="flow-content"><h4>信頼構築</h4><p>リスク回避的な意思決定者の不安を解消しながら</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch12.html"><div class="flow-badge">12</div><div class="flow-content"><h4>心理学応用</h4><p>人間の意思決定メカニズムに沿った訴求を行い</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch5.html"><div class="flow-badge">05</div><div class="flow-content"><h4>コンバージョン設計</h4><p>適切なタイミングでCTA・フォームに導き</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch8.html"><div class="flow-badge">08/09</div><div class="flow-content"><h4>ナビゲーション/パフォーマンス</h4><p>それら全てを技術的に快適に体験させ</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch11.html"><div class="flow-badge">11</div><div class="flow-content"><h4>業界別特性</h4><p>自社の業界文脈に合わせて全てを最適化し</p></div></a></div>
+      <div class="flow-step"><a class="flow-link" href="ch14.html"><div class="flow-badge">14</div><div class="flow-content"><h4>ツール・手法</h4><p>設計成果をFigma等で実装・検証し、GA4を中心とした計測基盤で仮説検証サイクルを回す</p></div></a></div>
+    </div>
+
+    <div class="summary-close">
+      BtoB UXデザインは「見た目の美しさ」の最適化ではなく、<strong>複数の意思決定関与者が、長期にわたる非線形な検討プロセスの中で、必要な情報に必要なタイミングでアクセスでき、組織としてリスクなく合意形成できる状態を作ること</strong>が本質的なゴールである。
+    </div>
+  </section>
+
+  <footer class="site">BtoB UX全書 — 全11章(各章は独立ページ)</footer>
+</main>
+
+<script>
+(function(){
+  var canvas = document.getElementById('net');
+  var ctx = canvas.getContext('2d');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = [];
+  var W, H, dpr;
+
+  function styleColor(varName){
+    return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+  }
+
+  function resize(){
+    var rect = canvas.getBoundingClientRect();
+    dpr = window.devicePixelRatio || 1;
+    W = rect.width; H = rect.height;
+    canvas.width = W*dpr; canvas.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count = 6;
+    nodes = [];
+    for(var i=0;i<count;i++){
+      var angle = (i/count) * Math.PI * 2 - Math.PI/2;
+      var rx = W*0.36, ry = H*0.34;
+      nodes.push({
+        bx: W/2 + Math.cos(angle)*rx,
+        by: H/2 + Math.sin(angle)*ry,
+        phase: Math.random()*Math.PI*2,
+        r: 3 + Math.random()*1.5
+      });
+    }
+  }
+
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    var ink = styleColor('--ink-faint');
+    var accent = styleColor('--accent');
+    var pts = nodes.map(function(n){
+      var drift = reduced ? 0 : Math.sin(t/1800 + n.phase) * 6;
+      return { x: n.bx + drift, y: n.by + Math.cos(t/2200 + n.phase)*(reduced?0:5), r:n.r };
+    });
+    ctx.lineWidth = 1;
+    for(var i=0;i<pts.length;i++){
+      for(var j=1;j<=2;j++){
+        var b = pts[(i+j)%pts.length];
+        var a = pts[i];
+        ctx.strokeStyle = ink;
+        ctx.globalAlpha = 0.35;
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.fillStyle = accent;
+    ctx.globalAlpha = .18;
+    ctx.arc(W/2,H/2, Math.min(W,H)*0.06, 0, Math.PI*2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    pts.forEach(function(p, idx){
+      ctx.beginPath();
+      ctx.fillStyle = idx===0 ? accent : styleColor('--ink-soft');
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+    });
+  }
+
+  function frame(t){
+    draw(t);
+    if(!reduced) requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  if(reduced){ draw(0); } else { requestAnimationFrame(frame); }
+})();
+(function(){
+  var themeBtn = document.getElementById('themeToggle');
+  if(!themeBtn) return;
+  var currentTheme = function(){
+    var a = document.documentElement.getAttribute('data-theme');
+    if(a) return a;
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+  var renderTheme = function(){
+    themeBtn.textContent = currentTheme() === 'dark' ? '\u2600\uFE0F \u30E9\u30A4\u30C8' : '\u{1F319} \u30C0\u30FC\u30AF';
+  };
+  themeBtn.addEventListener('click', function(){
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('btob-ux-theme', next); }catch(e){}
+    renderTheme();
+  });
+  renderTheme();
+})();
+</script>
+</body>
+</html>
